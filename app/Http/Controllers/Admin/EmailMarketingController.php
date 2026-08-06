@@ -29,7 +29,7 @@ class EmailMarketingController extends Controller
     public function index()
     {
         $subscribersCount = NewsletterSubscriber::active()->count();
-        $usersCount = User::where('role', 'user')->count();
+        $usersCount = User::where('role','user')->count();
         $totalSubscribers = $subscribersCount + $usersCount;
         
         $recentSubscribers = NewsletterSubscriber::active()

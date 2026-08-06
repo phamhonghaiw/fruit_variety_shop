@@ -14,35 +14,32 @@ class CategoriesAndProductsSeeder extends Seeder
      */
     public function run(): void
     {
-        // Tạo 3 danh mục
-        $categories = [
+        // 1. Tạo hoặc cập nhật 3 danh mục & hứng trực tiếp Object vừa tạo
+        $freshFruits = Category::updateOrCreate(
+            ['name' => 'Trái cây tươi'],
             [
-                'name' => 'Trái cây tươi',
                 'description' => 'Các loại trái cây tươi ngon, chất lượng cao từ các vườn uy tín',
                 'image' => 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=800&h=600&fit=crop',
-            ],
+            ]
+        );
+
+        $tropicalFruits = Category::updateOrCreate(
+            ['name' => 'Trái cây nhiệt đới'],
             [
-                'name' => 'Trái cây nhiệt đới',
                 'description' => 'Trái cây nhiệt đới đặc sản, hương vị độc đáo',
                 'image' => 'https://images.unsplash.com/photo-1582979512210-99b6a53386f9?w=800&h=600&fit=crop',
-            ],
+            ]
+        );
+
+        $importedFruits = Category::updateOrCreate(
+            ['name' => 'Trái cây nhập khẩu'],
             [
-                'name' => 'Trái cây nhập khẩu',
                 'description' => 'Trái cây cao cấp nhập khẩu từ các nước có nền nông nghiệp phát triển',
                 'image' => 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
             ]
-        ];
+        );
 
-        foreach ($categories as $categoryData) {
-            Category::create($categoryData);
-        }
-
-        // Lấy ID của các danh mục vừa tạo
-        $freshFruits = Category::where('name', 'Trái cây tươi')->first();
-        $tropicalFruits = Category::where('name', 'Trái cây nhiệt đới')->first();
-        $importedFruits = Category::where('name', 'Trái cây nhập khẩu')->first();
-
-        // Tạo 20 sản phẩm
+        // 2. Tạo danh sách 20 sản phẩm sử dụng trực tiếp ID từ biến trên
         $products = [
             // Trái cây tươi (8 sản phẩm)
             [
@@ -231,8 +228,12 @@ class CategoriesAndProductsSeeder extends Seeder
             ],
         ];
 
+        // 3. Thực thi chèn/cập nhật sản phẩm
         foreach ($products as $productData) {
-            Product::create($productData);
+            Product::updateOrCreate(
+                ['name' => $productData['name']], // Tìm theo tên sản phẩm
+                $productData                     // Cập nhật các trường còn lại
+            );
         }
     }
 }

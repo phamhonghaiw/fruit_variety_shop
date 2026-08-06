@@ -15,23 +15,22 @@ class AdminUserSeeder extends Seeder
      */
     public function run()
     {
-        // Create admin user if doesn't exist
-        $adminUser = User::where('email', 'admin@test.com')->first();
-        
-        if (!$adminUser) {
-            User::create([
+        // Tự động tìm theo email, nếu có rồi thì cập nhật, chưa có thì tạo mới
+        $admin = User::updateOrCreate(
+            ['email' => 'admin@admin.com'], // Điều kiện kiểm tra
+            [
                 'name' => 'Admin',
-                'email' => 'admin@test.com',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('admin'),
                 'role' => 'admin',
                 'email_verified_at' => now(),
-            ]);
-            
-            echo "Admin user created successfully!\n";
-            echo "Email: admin@test.com\n";
-            echo "Password: password\n";
-        } else {
-            echo "Admin user already exists!\n";
+            ]
+        );
+
+        // Xuất thông báo ra Terminal chuẩn Laravel
+        if ($this->command) {
+            $this->command->info("Admin user processed successfully!");
+            $this->command->line("Email: admin@admin.com");
+            $this->command->line("Password: admin");
         }
     }
 }
